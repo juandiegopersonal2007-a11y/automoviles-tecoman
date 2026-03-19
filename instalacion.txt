@@ -1,0 +1,159 @@
+INSTALACIÓN Y DESPLIEGUE DEL PROYECTO
+====================================
+
+1. REQUISITOS
+-------------
+- Node.js 18 o superior instalado.
+- Cuenta en un hosting para Node.js (por ejemplo Render, Railway, etc.) para el BACKEND.
+- Cuenta en Netlify (u otro hosting estático HTTPS) para el FRONTEND.
+
+
+2. CONTENIDO DEL PROYECTO
+-------------------------
+- index.html       -> Página principal del sitio (usuario).
+- admin.html       -> Pantalla de login de administrador.
+- main.js          -> Lógica general del sitio (usuario).
+- admin.js         -> Lógica del modo administrador.
+- config.js        -> Configuración global (admin, API, correo, validaciones).
+- server.js        -> Servidor Node/Express (API y almacenamiento de datos).
+- styles.css       -> Estilos principales.
+- admin.css        -> Estilos del panel de administración.
+- responsive.css   -> Estilos responsive.
+- /data            -> Carpeta donde se guardan los archivos JSON (se crea en el servidor).
+
+
+3. INSTALACIÓN LOCAL (DESARROLLO)
+---------------------------------
+1) Abrir una terminal en la carpeta del proyecto:
+   cd "C:\Users\diego\Desktop\cv\web carros"
+
+2) Instalar dependencias:
+   npm install
+
+3) Ejecutar el servidor:
+   node server.js
+
+4) Abrir el navegador en:
+   http://localhost:3001
+
+Credenciales de administrador:
+- ID:       admin2024
+- Password: AutoTecomán123
+
+
+4. DESPLIEGUE DEL BACKEND (HTTPS)
+---------------------------------
+El BACKEND es el archivo server.js junto con config.js y la carpeta data.
+Debes desplegarlo en un servicio que soporte Node.js (p. ej. Render).
+
+Pasos generales (ejemplo Render):
+1) Subir el repositorio o carpeta al servicio.
+2) Configurar el comando de inicio:
+   node server.js
+3) Asegurarse de que:
+   - Tiene permisos de escritura en la carpeta /data (para cars.json y helpRequests.json).
+   - El puerto se toma de process.env.PORT (ya está preparado en server.js).
+4) El servicio te dará una URL HTTPS, por ejemplo:
+   https://tu-backend.onrender.com
+
+Esa URL es la que usará el frontend para llamar a la API.
+
+
+5. DESPLIEGUE DEL FRONTEND EN NETLIFY (HTTPS)
+--------------------------------------------
+El FRONTEND son los archivos estáticos: html, css, js.
+
+1) Antes de subir a Netlify, editar config.js:
+   - Buscar la sección:
+     const API_CONFIG = {
+         baseUrl: ''
+     };
+   - Cambiar baseUrl por la URL HTTPS del backend, por ejemplo:
+     const API_CONFIG = {
+         baseUrl: 'https://tu-backend.onrender.com'
+     };
+
+2) Asegúrate de que TODOS los archivos del frontend están en la misma carpeta:
+   - index.html
+   - admin.html
+   - config.js
+   - main.js
+   - admin.js
+   - styles.css
+   - admin.css
+   - responsive.css
+   - imágenes y otros recursos
+
+3) En Netlify:
+   - Crear un nuevo sitio.
+   - Elegir "Deploy manually" (arrastrando carpeta) o conectar el repositorio.
+   - Directorio de publicación: la carpeta donde está index.html.
+   - No hace falta comando de build (es un sitio estático).
+
+4) Al terminar, Netlify te dará una URL HTTPS, por ejemplo:
+   https://tu-sitio.netlify.app
+
+
+6. FUNCIONAMIENTO DESPUÉS DEL DESPLIEGUE
+----------------------------------------
+- El usuario navega en:
+  https://tu-sitio.netlify.app
+
+- Todas las llamadas a la API se hacen a:
+  https://tu-backend.onrender.com (lo controlas con API_CONFIG.baseUrl).
+
+Rutas usadas por el frontend:
+- GET  /api/cars             -> Listar autos.
+- POST /api/cars             -> Crear auto (solo admin).
+- PUT  /api/cars/:id         -> Actualizar auto (solo admin).
+- DELETE /api/cars/:id       -> Eliminar auto (solo admin).
+- POST /api/admin/login      -> Iniciar sesión admin.
+- POST /api/admin/logout     -> Cerrar sesión admin.
+- GET  /api/admin/session    -> Comprobar si hay sesión admin (opcional).
+- POST /api/help             -> Guardar solicitudes de ayuda / citas.
+
+IMPORTANTE:
+- Para que todas las funciones de administración (CRUD de autos) funcionen,
+  el backend debe estar encendido y accesible por HTTPS.
+
+
+7. CORREO DE CITAS
+------------------
+El formulario de "Agenda tu cita" hace dos cosas:
+1) Envía los datos al backend mediante POST /api/help.
+2) Abre el cliente de correo del usuario con un mailto a:
+   juandiegopersonal2007@gmail.com
+   usando el asunto definido en EMAIL_CONFIG.subject (config.js).
+
+No se necesita ningún servidor de correo adicional, se usa el cliente de correo
+del usuario (Gmail, Outlook, etc.) mediante mailto.
+
+
+8. PRUEBAS DESPUÉS DEL DESPLIEGUE
+---------------------------------
+1) Desde la URL de Netlify:
+   - Verificar que se cargan los autos.
+   - Usar filtros y buscador.
+
+2) Entrar a la pantalla admin:
+   - Usar el enlace "Admin" en el menú.
+   - Iniciar sesión con las credenciales de administrador.
+   - Comprobar que puedes:
+     - Abrir "Gestionar Autos".
+     - Crear un auto nuevo.
+     - Editar y eliminar autos.
+
+3) Desde la página principal:
+   - Probar el formulario de "Agenda tu cita".
+   - Verificar que:
+     - Valida que todos los campos estén llenos.
+     - Abre el cliente de correo con los datos de la cita.
+
+
+9. NOTAS FINALES
+----------------
+- Si cambias la URL del backend, recuerda actualizar API_CONFIG.baseUrl
+  en config.js y volver a desplegar el frontend.
+- Si cambias las credenciales de administrador, hazlo en config.js (ADMIN_CONFIG)
+  y vuelve a desplegar tanto backend como frontend.
+

@@ -1,0 +1,234 @@
+# Automóviles Tecomán Colima - Guía de Instalación Completa
+
+## Requisitos Previos
+
+- Node.js 14 o superior ([Descargar aquí](https://nodejs.org/))
+- Un editor de código (VS Code recomendado)
+- Navegador web moderno (Chrome, Firefox, Edge)
+
+## Instalación Paso a Paso
+
+### 1. Crear la Estructura del Proyecto
+
+Crea una carpeta llamada `automoviles-tecoman` y dentro crea las siguientes subcarpetas:
+
+```
+automoviles-tecoman/
+ data/           (se creará automáticamente)
+ css/
+ js/
+ assets/
+     images/
+```
+
+### 2. Descargar e Instalar Dependencias
+
+Abre una terminal en la carpeta del proyecto y ejecuta:
+
+```bash
+# Inicializar el proyecto Node.js
+npm init -y
+
+# Instalar dependencias
+npm install express express-session uuid
+```
+
+### 3. Crear los Archivos
+
+Crea los siguientes archivos en la raíz del proyecto:
+
+#### `package.json`
+```json
+{
+  "name": "automoviles-tecoman",
+  "version": "1.0.0",
+  "description": "Sitio web para Automóviles Tecomán Colima",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "express-session": "^1.17.3",
+    "uuid": "^9.0.1"
+  }
+}
+```
+
+#### `server.js`
+(Archivo proporcionado en los documentos)
+
+#### `config.js` en la carpeta `js/`
+(Archivo proporcionado en los documentos)
+
+#### Archivos HTML, CSS y JS
+- `index.html` (raíz)
+- `admin.html` (raíz)
+- `css/styles.css`
+- `css/responsive.css`
+- `css/admin.css`
+- `js/main.js`
+- `js/admin.js`
+
+### 4. Iniciar el Servidor
+
+```bash
+npm start
+```
+
+El servidor estará disponible en: `http://localhost:3000`
+
+## Credenciales de Administrador
+
+**Usuario:** `admin2024`
+**Contraseña:** `AutoTecomán123`
+
+## Verificar que Todo Funciona
+
+1. **Página Principal:** Abre `http://localhost:3000` - deberías ver el sitio web
+2. **Login Admin:** Ve a `http://localhost:3000/admin.html` e inicia sesión
+3. **Gestión de Vehículos:** Una vez logueado, haz clic en "Gestionar Autos"
+4. **Prueba de Eliminación:** Intenta eliminar un vehículo para verificar que funciona
+
+## Funcionalidades Implementadas
+
+### Panel de Administración
+- **Agregar vehículos** - Formulario completo con validación
+- **Editar vehículos** - Clic en "Editar" para modificar
+- **Eliminar vehículos** - Clic en "Eliminar" con confirmación
+- **Subir imágenes** - Soporte para URLs y archivos PNG
+- **Edición en vivo** - Modo edición para textos e imágenes
+
+### Funciones del Usuario
+- **Búsqueda y filtros** - Por combustible, transmisión y categoría
+- **Comparador** - Compara hasta 3 vehículos
+- **Chat en vivo** - Widget de chat simulado
+- **Diseño responsive** - Funciona en móviles, tablets y escritorio
+- **Formulario de contacto** - Envía solicitudes de ayuda
+
+## Estructura de Datos
+
+Los datos se almacenan en archivos JSON en la carpeta `data/`:
+
+- `cars.json` - Lista de vehículos
+- `helpRequests.json` - Solicitudes de ayuda
+
+## Seguridad
+
+- Sesiones con expiración (1 hora)
+- Autenticación requerida para operaciones CRUD
+- Validación de datos en cliente y servidor
+- **Nota:** En producción, cambia las credenciales y usa variables de entorno
+
+## Personalización
+
+### Cambiar Colores
+Edita las variables CSS en `css/styles.css`:
+
+```css
+:root {
+    --primary-color: #1a237e;      /* Azul principal */
+    --secondary-color: #ff9800;    /* Naranja secundario */
+}
+```
+
+### Cambiar Credenciales
+Edita `js/config.js`:
+
+```javascript
+const ADMIN_CONFIG = {
+    id: 'nuevo_usuario',
+    password: 'nueva_contraseña',
+    sessionDuration: 3600000  // 1 hora
+};
+```
+
+### Cambiar Email de Contacto
+Edita `js/config.js`:
+
+```javascript
+const EMAIL_CONFIG = {
+    recipient: 'tu_email@ejemplo.com',
+    subject: 'Solicitud desde el sitio web'
+};
+```
+
+## Solución de Problemas
+
+### El servidor no inicia
+```bash
+# Verifica que Node.js esté instalado
+node --version
+
+# Reinstala las dependencias
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### No puedo eliminar vehículos
+1. Verifica que estés logueado como administrador
+2. Revisa la consola del navegador (F12) para errores
+3. Verifica que el servidor esté corriendo
+
+### Las imágenes no se muestran
+- Asegúrate de usar URLs válidas de Unsplash o similar
+- Para imágenes locales, colócalas en `assets/images/`
+
+## Probar en Dispositivos Móviles
+
+Para probar en tu móvil/tablet en la misma red:
+
+1. Encuentra tu IP local:
+   ```bash
+   # Windows
+   ipconfig
+   
+   # Mac/Linux
+   ifconfig
+   ```
+
+2. Accede desde tu dispositivo móvil:
+   ```
+   http://TU_IP_LOCAL:3000
+   ```
+
+## Despliegue en Producción
+
+### Opción 1: Heroku
+```bash
+# Instalar Heroku CLI
+heroku login
+heroku create nombre-de-tu-app
+git push heroku main
+```
+
+### Opción 2: Vercel/Netlify
+- Configura el proyecto como sitio estático
+- Usa Netlify Functions o Vercel Serverless para el backend
+
+### Opción 3: VPS (Digital Ocean, Linode)
+```bash
+# Instalar PM2 para mantener el servidor activo
+npm install -g pm2
+pm2 start server.js
+pm2 save
+```
+
+## Recursos Adicionales
+
+- [Documentación de Express](https://expressjs.com/)
+- [Guía de Node.js](https://nodejs.org/en/docs/)
+- [Tutorial de JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript)
+
+## Soporte
+
+Si tienes problemas:
+1. Revisa la consola del navegador (F12)
+2. Revisa los logs del servidor en la terminal
+3. Verifica que todos los archivos estén en su lugar
+4. Contacta a: juandiegopersonal2007@gmail.com
+
+---
+
+**¡Listo!** Tu sitio web de Automóviles Tecomán Colima está completamente funcional con todas las características de administración incluyendo la eliminación de vehículos.

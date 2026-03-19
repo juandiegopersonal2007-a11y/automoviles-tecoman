@@ -1,0 +1,52 @@
+# Estructura del Proyecto - Automóviles Tecomán Colima
+
+```
+automoviles-tecoman/
+
+ index.html
+ admin.html
+
+ css/
+    styles.css
+    responsive.css
+    admin.css
+
+ js/
+    main.js
+    admin.js
+    config.js
+
+ assets/
+    images/
+        (imágenes del sitio)
+
+ README.md
+```
+
+## Archivos Principales
+
+1. **index.html** - Página principal del sitio
+2. **admin.html** - Página de login del administrador
+3. **css/styles.css** - Estilos principales
+4. **css/responsive.css** - Estilos responsive
+5. **css/admin.css** - Estilos específicos del modo admin
+6. **js/main.js** - Funcionalidad principal
+7. **js/admin.js** - Funcionalidad del administrador
+8. **js/config.js** - Configuración y constantes
+
+## Tecnologías Utilizadas
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Font Awesome 6.4.0
+- LocalStorage API
+
+## Características
+
+- Diseño responsive
+- Modo administrador con edición en vivo
+- Persistencia de datos con LocalStorage
+- Formulario de contacto funcional
+- Navegación suave
+- Animaciones y transiciones

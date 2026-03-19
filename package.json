@@ -1,0 +1,15 @@
+{
+  "name": "automoviles-tecoman",
+  "version": "1.0.0",
+  "description": "Sitio web y backend básico para Automóviles Tecomán Colima",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "express-session": "^1.17.3",
+    "uuid": "^9.0.1"
+  }
+}
+

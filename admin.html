@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin - Automóviles Tecomán Colima</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-login">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-user-shield"></i>
+                <h2>Acceso de Administrador</h2>
+            </div>
+            
+            <form id="adminLoginForm" novalidate>
+                <div class="form-group">
+                    <label for="adminId">
+                        <i class="fas fa-user"></i> ID de Administrador
+                    </label>
+                    <input type="text" 
+                           id="adminId" 
+                           name="adminId" 
+                           class="form-control" 
+                           required 
+                           autocomplete="username"
+                           placeholder="Ingresa tu ID">
+                    <span class="error-message" id="adminIdError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <input type="password" 
+                           id="adminPassword" 
+                           name="adminPassword" 
+                           class="form-control" 
+                           required 
+                           autocomplete="current-password"
+                           placeholder="Ingresa tu contraseña">
+                    <span class="error-message" id="adminPasswordError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </div>
+                
+                <div class="alert alert-danger" id="loginMessage" style="display: none;"></div>
+                
+                <div class="back-link">
+                    <a href="index.html">
+                        <i class="fas fa-arrow-left"></i> Volver al sitio principal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const loginMessage = document.getElementById('loginMessage');
+        const adminIdInput = document.getElementById('adminId');
+        const adminPasswordInput = document.getElementById('adminPassword');
+
+        function showError(inputId, message) {
+            const errorElement = document.getElementById(`${inputId}Error`);
+            const inputElement = document.getElementById(inputId);
+            
+            errorElement.textContent = message;
+            inputElement.classList.add('error');
+        }
+
+        function clearError(inputId) {
+            const errorElement = document.getElementById(`${inputId}Error`);
+            const inputElement = document.getElementById(inputId);
+            
+            errorElement.textContent = '';
+            inputElement.classList.remove('error');
+        }
+
+        function showLoginMessage(message, type = 'danger') {
+            loginMessage.textContent = message;
+            loginMessage.className = `alert alert-${type}`;
+            loginMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                loginMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        adminIdInput.addEventListener('input', () => clearError('adminId'));
+        adminPasswordInput.addEventListener('input', () => clearError('adminPassword'));
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            clearError('adminId');
+            clearError('adminPassword');
+            loginMessage.style.display = 'none';
+            
+            const adminId = adminIdInput.value.trim();
+            const adminPassword = adminPasswordInput.value;
+            
+            let isValid = true;
+            
+            if (!adminId) {
+                showError('adminId', 'El ID de administrador es requerido');
+                isValid = false;
+            }
+            
+            if (!adminPassword) {
+                showError('adminPassword', 'La contraseña es requerida');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            if (adminId === ADMIN_CONFIG.id && adminPassword === ADMIN_CONFIG.password) {
+                fetch(apiUrl('/api/admin/login'), {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ id: adminId, password: adminPassword })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error();
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (!data || !data.success) {
+                            throw new Error();
+                        }
+                        sessionStorage.setItem('isAdminLoggedIn', 'true');
+                        sessionStorage.setItem('adminLoginTime', new Date().getTime());
+                        showLoginMessage(MESSAGES.loginSuccess, 'success');
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1000);
+                    })
+                    .catch(() => {
+                        showLoginMessage('No se pudo iniciar sesión en el servidor. Intenta de nuevo.', 'danger');
+                    });
+            } else {
+                showLoginMessage('ID o contraseña incorrectos. Por favor, intenta de nuevo.');
+                adminPasswordInput.value = '';
+                adminPasswordInput.focus();
+            }
+        });
+
+        if (sessionStorage.getItem('isAdminLoggedIn') === 'true') {
+            const loginTime = parseInt(sessionStorage.getItem('adminLoginTime'));
+            const currentTime = new Date().getTime();
+            const sessionDuration = ADMIN_CONFIG.sessionDuration || 3600000;
+            if (loginTime && currentTime - loginTime < sessionDuration) {
+                window.location.href = 'index.html';
+            } else {
+                sessionStorage.removeItem('isAdminLoggedIn');
+                sessionStorage.removeItem('adminLoginTime');
+            }
+        }
+    </script>
+</body>
+</html>

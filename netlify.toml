@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+
+# Configuración de redirecciones
+# Si despliegas el backend en otro servicio (como Render, Heroku, Railway),
+# puedes descomentar las siguientes líneas para evitar problemas de CORS.
+# Reemplaza https://tu-backend-url.com con la URL real de tu backend.
+
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://tu-backend-url.com/api/:splat"
+#   status = 200
+#   force = true
+
+# Fallback para Single Page Application (opcional, si usas rutas de cliente)
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Automóviles Tecomán Colima - Los mejores autos semi usados con garantía">
+    <meta name="keywords" content="autos usados, autos semi usados, Tecomán, Colima, venta de autos">
+    <title>Automóviles Tecomán Colima - Autos Semi Usados</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="close-menu" id="closeMenu" aria-label="Cerrar menú">&times;</button>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#autos">Autos en Venta</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#ayuda">Ayuda</a></li>
+                <li><a href="admin.html" id="adminLinkMobile">Admin</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-car" aria-hidden="true"></i>
+                <h1>Automóviles <span>Tecomán Colima</span></h1>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#autos">Autos en Venta</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="admin.html" id="adminNavLink">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2 class="editable" data-type="text" data-id="heroTitle">
+                Encuentra el auto semi usado perfecto para ti
+            </h2>
+            <p class="editable" data-type="text" data-id="heroDescription">
+                En Automóviles Tecomán Colima nos especializamos en ofrecerte los mejores vehículos semi usados con garantía, revisados minuciosamente y listos para que los disfrutes. Con más de 8,000 clientes satisfechos, somos tu mejor opción para adquirir un auto de calidad con la confianza que necesitas.
+            </p>
+            <div class="buttons">
+                <a href="#autos" class="btn">Ver Autos Disponibles</a>
+                <a href="#contacto" class="btn btn-secondary">Contáctanos</a>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number editable" data-type="text" data-id="clientCount">8,000+</span>
+                    <span class="stat-text">Clientes Satisfechos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number editable" data-type="text" data-id="yearsExperience">15+</span>
+                    <span class="stat-text">Años de Experiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number editable" data-type="text" data-id="carsAvailable">200+</span>
+                    <span class="stat-text">Autos Disponibles</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cars-section" id="autos">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="editable" data-type="text" data-id="carsTitle">Autos en Venta</h2>
+                <p class="editable" data-type="text" data-id="carsSubtitle">
+                    Descubre nuestra selección de vehículos semi usados en excelente estado
+                </p>
+            </div>
+            <div class="cars-filters">
+                <input type="text" id="searchCars" placeholder="Buscar por modelo o descripción">
+                <select id="filterFuel">
+                    <option value="">Combustible (todos)</option>
+                    <option value="Gasolina">Gasolina</option>
+                    <option value="Híbrido">Híbrido</option>
+                    <option value="Diésel">Diésel</option>
+                </select>
+                <select id="filterTransmission">
+                    <option value="">Transmisión (todas)</option>
+                    <option value="Automático">Automático</option>
+                    <option value="Estándar">Estándar</option>
+                </select>
+                <select id="filterCategory">
+                    <option value="">Categoría (todas)</option>
+                    <option value="Sedán">Sedán</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Pickup">Pickup</option>
+                    <option value="Hatchback">Hatchback</option>
+                </select>
+            </div>
+            <div class="cars-grid" id="carsGrid"></div>
+            <div class="compare-panel" id="comparePanel">
+                <h3>Comparador de vehículos</h3>
+                <p id="compareHint">Selecciona hasta 3 vehículos para comparar.</p>
+                <div id="compareContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="help-section" id="ayuda">
+        <div class="container">
+            <div class="section-title">
+                <h2>Agenda tu cita</h2>
+                <p>Déjanos tus datos y agenda una cita para ver un vehículo</p>
+            </div>
+            
+            <div class="help-form">
+                <form id="helpForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nombre completo <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Número de teléfono <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-control" required>
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentDate">Fecha de la cita <span class="required">*</span></label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" class="form-control" required>
+                        <span class="error-message" id="appointmentDateError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentTime">Hora de la cita <span class="required">*</span></label>
+                        <input type="time" id="appointmentTime" name="appointmentTime" class="form-control" required>
+                        <span class="error-message" id="appointmentTimeError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Comentarios adicionales <span class="required">*</span></label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn">Agendar cita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Automóviles Tecomán Colima</h3>
+                    <p>Especialistas en autos semi usados de calidad con más de 15 años de experiencia en el mercado.</p>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Av. Tecnológico #123, Tecomán, Colima</p>
+                    <p><i class="fas fa-phone" aria-hidden="true"></i> (312) 123-4567</p>
+                    <p><i class="fas fa-envelope" aria-hidden="true"></i> contacto@automovilestecoman.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Horario de atención</h3>
+                    <p>Lunes a Viernes: 9:00 am - 7:00 pm</p>
+                    <p>Sábados: 9:00 am - 3:00 pm</p>
+                    <p>Domingos: Cerrado</p>
+                    
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#autos">Autos en Venta</a></li>
+                        <li><a href="#ayuda">Ayuda</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Automóviles Tecomán Colima. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chat-widget" id="chatWidget">
+        <button id="chatToggle" class="chat-toggle">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>Chat en vivo</h3>
+                <button id="chatClose" class="chat-close">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form id="chatForm" class="chat-form">
+                <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-toolbar" id="adminToolbar">
+        <button id="editModeToggle" class="admin-btn">Modo Edición: OFF</button>
+        <button id="saveChanges" class="admin-btn">Guardar Cambios</button>
+        <button id="manageCars" class="admin-btn">Gestionar Autos</button>
+        <button id="logoutAdmin" class="admin-btn">Cerrar Sesión</button>
+    </div>
+
+    <div class="edit-modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Contenido</h3>
+                <button class="close-modal" id="closeModal" aria-label="Cerrar modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editContent">Contenido:</label>
+                    <textarea id="editContent" class="form-control" rows="10"></textarea>
+                </div>
+                <div class="form-group" id="imageUrlGroup">
+                    <label for="editImageUrl">URL de la imagen:</label>
+                    <input type="url" id="editImageUrl" class="form-control" placeholder="https://ejemplo.com/imagen.jpg">
+                </div>
+                <button id="saveEdit" class="btn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-cars-panel" id="adminCarsPanel">
+        <div class="admin-cars-content">
+            <div class="admin-cars-header">
+                <h3>Gestión de autos</h3>
+                <button id="closeAdminCars" class="admin-cars-close" aria-label="Cerrar panel">&times;</button>
+            </div>
+            <div class="admin-cars-body">
+                <form id="adminCarForm">
+                    <input type="hidden" id="adminCarId">
+                    <div class="admin-cars-grid">
+                        <div class="form-group">
+                            <label for="adminCarTitle">Modelo</label>
+                            <input type="text" id="adminCarTitle" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarPrice">Precio (solo número)</label>
+                            <input type="number" id="adminCarPrice" class="form-control" min="0" step="1000">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarPriceLabel">Etiqueta de precio</label>
+                            <input type="text" id="adminCarPriceLabel" class="form-control" placeholder="$320,000 MXN">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarFuel">Combustible</label>
+                            <select id="adminCarFuel" class="form-control">
+                                <option value="">Selecciona</option>
+                                <option value="Gasolina">Gasolina</option>
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Diésel">Diésel</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarCategory">Categoría</label>
+                            <select id="adminCarCategory" class="form-control">
+                                <option value="">Selecciona</option>
+                                <option value="Sedán">Sedán</option>
+                                <option value="SUV">SUV</option>
+                                <option value="Pickup">Pickup</option>
+                                <option value="Hatchback">Hatchback</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarTransmission">Transmisión</label>
+                            <select id="adminCarTransmission" class="form-control">
+                                <option value="">Selecciona</option>
+                                <option value="Automático">Automático</option>
+                                <option value="Estándar">Estándar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCarMileage">Kilometraje</label>
+                            <input type="number" id="adminCarMileage" class="form-control" min="0" step="1000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCarDescription">Descripción</label>
+                        <textarea id="adminCarDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCarImages">Imágenes URL (separadas por comas)</label>
+                        <textarea id="adminCarImages" class="form-control" rows="2" placeholder="https://ejemplo.com/imagen1.jpg, https://ejemplo.com/imagen2.jpg"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCarImagesFile">Subir imágenes (Solo PNG)</label>
+                        <input type="file" id="adminCarImagesFile" class="form-control" accept="image/png" multiple>
+                    </div>
+                    <div class="admin-cars-actions">
+                        <button type="submit" class="btn" id="adminCarSave">Guardar auto</button>
+                        <button type="button" class="btn btn-secondary" id="adminCarReset">Limpiar formulario</button>
+                    </div>
+                </form>
+                <div class="admin-cars-list">
+                    <h4>Autos registrados</h4>
+                    <div id="adminCarsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
